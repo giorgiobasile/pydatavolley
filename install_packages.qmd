@@ -4,15 +4,17 @@ title: "Installing packages"
 
 ## Python packages {#Packages}
 
-Using [pip](https://pypi.org/search/?q=pydatavolley) ([tutorial here](https://webdevwizardyt.com/how-to-install-pip-in-visual-studio-code-a-step-by-step-guide/)) for Python, you can download [pydatavolley](https://github.com/openvolley/pydatavolley).
-
-You can reference the [Pandas Book](https://pandas.pydata.org/) for further research in data manipulation using Pands.
+Install [pydatavolley](https://github.com/openvolley/pydatavolley) using [uv](https://docs.astral.sh/uv/) or pip:
 
 ``` bash
+# Using uv (recommended)
+uv add pydatavolley
+
+# Or using pip
 pip install pydatavolley
-pip install pandas
-pip install numpy
 ```
+
+You can reference the [Pandas documentation](https://pandas.pydata.org/) for further research in data manipulation.
 
 ## R packages
 
