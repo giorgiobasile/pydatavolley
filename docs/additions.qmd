@@ -33,7 +33,7 @@ Markdown(filtered_df.to_markdown(index = False))
 #| warning: FALSE
 library(datavolley)
 library(dplyr)
-x <- dv_read("datavolley//example_data.dvw") # Example data from python
+x <- dv_read("files/example_data.dvw") # Example data from python
 px <- x$plays
 px <- px %>% mutate(set_player_name = case_when(skill == "Attack" & lag(skill) == "Set" & team == lag(team) ~ lag(player_name)))
 filtered_data <- px %>% select(team, player_name, skill, evaluation_code, set_player_name) %>% filter(skill == 'Attack') %>% head(5)

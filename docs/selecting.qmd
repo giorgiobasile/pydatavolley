@@ -27,7 +27,7 @@ Markdown(selected_df.to_markdown(index = False))
 #| warning: FALSE
 library(datavolley)
 library(dplyr)
-x <- dv_read("datavolley//example_data.dvw") # Example data from python
+x <- dv_read("files/example_data.dvw") # Example data from python
 px <- x$plays
 selected_px <- px %>% dplyr::select(team, player_name, skill, evaluation_code, point_won_by)
 knitr::kable(selected_px %>% head(10))

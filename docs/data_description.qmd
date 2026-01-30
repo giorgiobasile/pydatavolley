@@ -8,10 +8,11 @@ Gather data:
 from datavolley import read_dv
 import pandas as pd
 import urllib.request
-datavolleyfile="&stuttgart-schwerin-2018.dvw"
+import os
+datavolleyfile="files/&stuttgart-schwerin-2018.dvw"
+os.makedirs("files", exist_ok=True)
 url_source_file = "https://raw.githubusercontent.com/openvolley/ovva/master/inst/extdata/demo/%26stuttgart-schwerin-2018.dvw"
 source = urllib.request.urlopen(url_source_file).read().decode('UTF-8')
-# Scrittura dei dati in un file locale
 with open(datavolleyfile, 'w') as file:
     file.write(source)
 ```
@@ -20,7 +21,7 @@ Read data:
 
 ```{python}
 # change this if you have your file
-datavolleyfile="&stuttgart-schwerin-2018.dvw"
+datavolleyfile="files/&stuttgart-schwerin-2018.dvw"
 # Reading the file
 dvf = read_dv.DataVolley(datavolleyfile)
 # extract all the actions
@@ -30,13 +31,13 @@ plays = dvf.get_plays()
 Evaluate match data:
 
 ```{python}
-championship = dvf.match_info.championship.values[0]
+championship = dvf.match_info.championship
 print(championship)
-match_day = dvf.match_info.day.values[0]
+match_day = dvf.match_info.day
 print(match_day)
-match_time = dvf.match_info.time.values[0]
+match_time = dvf.match_info.time
 print(match_time)
-match_season = dvf.match_info.season.values[0]
+match_season = dvf.match_info.season
 print(match_season)
 ```
 

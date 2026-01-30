@@ -22,9 +22,8 @@ Using remotes in R, you can download [datavolley](https://github.com/openvolley/
 
 You can see all the [tidyverse packages](https://www.tidyverse.org/) and some of the learning tools available.
 
-```{r}
-#| output: FALSE
+```r
 remotes::install_github("openvolley/datavolley")
 install.packages('knitr', repos = "http://cran.us.r-project.org")
-install.packages("tidyverse", repos = "http://cran.us.r-project.org")
+install.packages("tidyverse", repos = "http://cran.us-project.org")
 ```

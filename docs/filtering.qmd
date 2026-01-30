@@ -37,7 +37,7 @@ Markdown(atks.to_markdown(index = False))
 #| warning: FALSE
 library(datavolley)
 library(dplyr)
-x <- dv_read("datavolley//example_data.dvw") # Example data from python
+x <- dv_read("files/example_data.dvw") # Example data from python
 px <- x$plays
 atks <- px %>% filter(skill == 'Attack') 
 atks <- head(atks, 5)
