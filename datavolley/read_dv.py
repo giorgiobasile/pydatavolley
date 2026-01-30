@@ -12,7 +12,10 @@ from .helpers import get_match, get_set, get_teams,\
             desired_order, add_xy, get_setter_calls,\
             get_attack_combinations
 
-pd.set_option('future.no_silent_downcasting', True)
+try:
+    pd.set_option('future.no_silent_downcasting', True)
+except pd.errors.OptionError:
+    pass
 
 class DataVolley:
     """
@@ -112,7 +115,7 @@ class DataVolley:
             "_2019-09-14 106474 STAN-UMN(VM).dvw",
             "_2019-09-14 108302 UNL-UD(VM).dvw",
             "_2019-09-14 108306 UNL-LMU(VM).dvw",
-            "_2019-09-14 12import random0300 UW-UNO(VM).dvw",
+            "_2019-09-14 120300 UW-UNO(VM).dvw",
             "_2019-09-14 121003 BAY-UT(VM) (13).dvw",
             "_2019-09-14 122296 TAMIU-WNMU(VM).dvw",
             "_2019-09-14 122306 FAMU-SBU(VM).dvw",

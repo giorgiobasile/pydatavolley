@@ -214,9 +214,10 @@ def get_set(rows_list):
             set_data.append(int(rowdata[4].split("-")[0])) #4st quarter set IDX home 
             set_data.append(int(rowdata[4].split("-")[1]))#4st quarter set IDX visitor
         except ValueError:
+            set_data = [idx]  # reset to just the set number
             for _ in range(9):
-                set_data.append(pd.NA) #add quarter set NAN
-                add = False
+                set_data.append(pd.NA)  # add NA for all quarter scores + duration
+            add = False
         if add:
             set_data.append(int(rowdata[5]))
         sets_data.append(set_data)
