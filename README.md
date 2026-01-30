@@ -7,7 +7,13 @@ format (\*.dvw).
 
 ## Installation
 
-    pip install pydatavolley
+```bash
+# Using uv (recommended)
+uv add pydatavolley
+
+# Or using pip
+pip install pydatavolley
+```
 
 ## <u>Examples</u>
 
@@ -163,4 +169,39 @@ def plot_coordinates(coordinates):
 plot_coordinates(coordainte_df)
 ```
 
-![](README_files/figure-commonmark/cell-4-output-1.png)
+![](images/attack-plot.png)
+
+## Development
+
+### Setup
+
+```bash
+# Clone and install dependencies
+git clone https://github.com/openvolley/pydatavolley.git
+cd pydatavolley
+uv sync --group dev
+```
+
+### Building documentation
+
+The docs require Python, R, and Quarto.
+
+```bash
+# Python dependencies (included in dev group)
+uv sync --group dev
+
+# R dependencies
+Rscript -e 'install.packages(c("rmarkdown", "knitr", "reticulate", "tidyverse", "remotes", "downlit", "xml2"), repos="https://cloud.r-project.org")'
+Rscript -e 'remotes::install_github("openvolley/datavolley")'
+
+# Install Quarto from https://quarto.org/docs/get-started/
+
+# Build docs
+export QUARTO_PYTHON=$(pwd)/.venv/bin/python
+export RETICULATE_PYTHON=$(pwd)/.venv/bin/python
+cd docs && quarto render
+```
+
+## License
+
+MIT

@@ -177,4 +177,13 @@ pyrightconfig.json
 
 /.quarto/
 _site/
+docs/_site/
+docs/.quarto/
+
+# Downloaded example data (created by DataVolley(None))
+datavolley/example_data.dvw
+
+# Downloaded during docs build
+docs/files/&stuttgart-schwerin-2018.dvw
+
 *.pyc
