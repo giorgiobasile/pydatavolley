@@ -2,17 +2,26 @@
 title: "Data Description Example"
 ---
 
+Gather data:
+
 ```{python}
 from datavolley import read_dv
 import pandas as pd
-datavolleyfile = "files/stuttgart-schwerin-2018.dvw"
+import urllib.request
+import os
+datavolleyfile="files/&stuttgart-schwerin-2018.dvw"
+os.makedirs("files", exist_ok=True)
+url_source_file = "https://raw.githubusercontent.com/openvolley/ovva/master/inst/extdata/demo/%26stuttgart-schwerin-2018.dvw"
+source = urllib.request.urlopen(url_source_file).read().decode('UTF-8')
+with open(datavolleyfile, 'w') as file:
+    file.write(source)
 ```
 
 Read data:
 
 ```{python}
 # change this if you have your file
-datavolleyfile = "files/stuttgart-schwerin-2018.dvw"
+datavolleyfile="files/&stuttgart-schwerin-2018.dvw"
 # Reading the file
 dvf = read_dv.DataVolley(datavolleyfile)
 # extract all the actions

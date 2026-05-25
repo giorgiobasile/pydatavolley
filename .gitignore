@@ -183,3 +183,6 @@ docs/.quarto/
 **/.DS_Store
 
 .claude/
+
+# Downloaded during docs build
+docs/files/&stuttgart-schwerin-2018.dvw
