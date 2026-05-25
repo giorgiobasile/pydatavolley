@@ -12,7 +12,7 @@ Once you have your data loaded into a plays dataframe, you can perform various f
 from datavolley import read_dv
 import pandas as pd
 from IPython.display import Markdown
-dv_instance = read_dv.DataVolley(None) # Replace `None` with path of your dvw file 
+dv_instance = read_dv.DataVolley("files/example_data.dvw") # Replace with path of your dvw file
 df = dv_instance.get_plays()
 atks = df[df['skill'] == 'Attack']
 atks = atks.head(5)

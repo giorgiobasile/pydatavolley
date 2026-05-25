@@ -16,7 +16,7 @@ from datavolley import read_dv
 import pandas as pd
 from IPython.display import Markdown
 pd.set_option('display.max_colwidth', 1000)
-dv_instance = read_dv.DataVolley(None) # Replace `None` with path of your dvw file 
+dv_instance = read_dv.DataVolley("files/example_data.dvw") # Replace with path of your dvw file
 df = dv_instance.get_plays()
 df = df[df['skill'].notna()]
 df = df.head(5)
