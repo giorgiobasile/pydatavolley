@@ -103,3 +103,4 @@ atks <- px %>% filter(skill == 'Attack' &
                       lag(set_code,1) == 'K1')
 knitr::kable(atks)
 ```
+
