@@ -176,17 +176,13 @@ pyrightconfig.json
 # End of https://www.toptal.com/developers/gitignore/api/python
 
 /.quarto/
-_site/
 docs/_site/
 docs/.quarto/
 
 .DS_Store
 **/.DS_Store
 
-# Downloaded example data (created by DataVolley(None))
-datavolley/example_data.dvw
+.claude/
 
 # Downloaded during docs build
 docs/files/&stuttgart-schwerin-2018.dvw
-
-*.pyc
