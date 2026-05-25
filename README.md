@@ -173,33 +173,33 @@ plot_coordinates(coordainte_df)
 
 ## Development
 
+Prerequisites:
+
+- [`uv`](https://github.com/astral-sh/uv) — Python package manager
+- [`just`](https://github.com/casey/just) — command runner
+
 ### Setup
 
 ```bash
 # Clone and install dependencies
 git clone https://github.com/openvolley/pydatavolley.git
 cd pydatavolley
-uv sync --group dev
+just setup
 ```
 
 ### Building documentation
 
-The docs require Python, R, and Quarto.
+Additional prerequisites:
+
+- [R](https://cran.r-project.org/) — statistical computing runtime
+- [Quarto](https://quarto.org/docs/get-started/) — documentation framework
 
 ```bash
-# Python dependencies (included in dev group)
-uv sync --group dev
-
-# R dependencies
-Rscript -e 'install.packages(c("rmarkdown", "knitr", "reticulate", "tidyverse", "remotes", "downlit", "xml2"), repos="https://cloud.r-project.org")'
-Rscript -e 'remotes::install_github("openvolley/datavolley")'
-
-# Install Quarto from https://quarto.org/docs/get-started/
-
 # Build docs
-export QUARTO_PYTHON=$(pwd)/.venv/bin/python
-export RETICULATE_PYTHON=$(pwd)/.venv/bin/python
-cd docs && quarto render
+just docs
+
+# Or preview with live reload
+just docs-preview
 ```
 
 ## License
