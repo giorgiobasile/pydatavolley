@@ -2,6 +2,7 @@
 import os
 import uuid
 import random
+import tempfile
 import requests
 import pandas as pd
 import numpy as np
@@ -271,14 +272,14 @@ class DataVolley:
             "_2019-12-20 140896 STAN-UMN(VM).dvw",
             "_2019-12-22 141609 STAN-WISC(VM).dvw"
             ]
-        base_url = "https://raw.githubusercontent.com/bzx24/markov-volleyball/master/dvw_files/"
-        random_file = random.choice(dvw_files)
-        example_data_url = base_url + random_file
-        response = requests.get(example_data_url,timeout=60)
-        response.raise_for_status()  # Raise an error for unsuccessful HTTP responses
-        example_data_path = os.path.join(os.path.dirname(__file__), "example_data.dvw")
-        with open(example_data_path, 'w',encoding="utf-8") as file:
-            file.write(response.text)
+        example_data_path = os.path.join(tempfile.gettempdir(), "pydatavolley_example.dvw")
+        if not os.path.exists(example_data_path):
+            base_url = "https://raw.githubusercontent.com/bzx24/markov-volleyball/master/dvw_files/"
+            random_file = random.choice(dvw_files)
+            response = requests.get(base_url + random_file, timeout=60)
+            response.raise_for_status()
+            with open(example_data_path, 'w', encoding="utf-8") as file:
+                file.write(response.text)
         return example_data_path
     
     def _read_data(self):
