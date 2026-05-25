@@ -180,6 +180,9 @@ _site/
 docs/_site/
 docs/.quarto/
 
+.DS_Store
+**/.DS_Store
+
 # Downloaded example data (created by DataVolley(None))
 datavolley/example_data.dvw
 
